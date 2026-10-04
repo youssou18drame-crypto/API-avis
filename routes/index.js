@@ -1,22 +1,20 @@
 const express = require('express')
-const cors = require('cors')
+const router = express.Router()
 
-const route = require('./routes/index')
+const home = require('../controllers/get.controllers')
+const getReviews = require('../controllers/get.controllers.reviews')
+const getReviewById = require('../controllers/get.controllers.reviews.id')
+const register = require('../controllers/post.controllers.register')
+const login = require('../controllers/post.controllers.login')
+const { addAvis, updateAvis, deleteAvis } = require('../controllers/post.controllers')
 
-const app = express()
+router.get('/', home)
+router.get('/avis', getReviews)
+router.get('/avis/:id', getReviewById)
+router.post('/register', register)
+router.post('/login', login)
+router.post('/add/avis', addAvis)
+router.put('/avis/:id', updateAvis)
+router.delete('/avis/:id', deleteAvis)
 
-app.use(cors({
-  origin: '*',
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: [
-    'Content-Type',
-    'Authorization',
-    'X-Requested-With'
-  ]
-}))
-
-app.use(express.json())
-
-app.use('/', route)
-
-module.exports = app
+module.exports = router
