@@ -3,7 +3,7 @@ const argon2 = require('../lib/argon2')
 const prisma = require('../lib/prisma')
 
 module.exports = async (req, res) => {
-  console.log("DONNÉES REÇUES DU FRONTEND :", req.body)
+
 
   const { username, email, password } = req.body
 
@@ -48,7 +48,7 @@ module.exports = async (req, res) => {
 
     return res.status(500).json({
       error: true,
-      message: error.message || 'Erreur serveur'
+      message: 'Erreur serveur'
     })
   }
 }
